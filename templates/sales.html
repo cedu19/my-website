@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %} Sales {% endblock %}
+
+{% block content %}
+
+<p>This is sales</p>
+
+<div>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        SALES
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Outgoing sales</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <form action="/add_sales" , method="post">
+                            <select class="form-select" aria-label="Default select example" name="p_id">
+                                <option selected>Select product</option>
+                                {% for product in products_data%}
+                                <option value="{{ product[0] }}">{{ product[1] }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Quantity of sales</label>
+                                <input type="number" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp" name="s_quantity">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    <table id="example" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Total Sales</th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for sales in sales_per_day_data %}
+            <tr>
+                <td> {{ sales[0] }}</td>
+                <td> {{ sales[1] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <table id="example" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Sales</th>
+                <th>Quantity</th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for sales in sales_data %}
+            <tr>
+                <td> {{ sales[0] }}</td>
+                <td> {{ sales[1] }}</td>
+                <td> {{ sales[2] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

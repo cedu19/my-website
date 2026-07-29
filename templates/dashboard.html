@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %} Dashboard {% endblock %}
+
+{% block content %}
+
+<p>This is dashboard</p>
+<div>
+    <table id="example" class="table table-striped">
+        <h6>Sales per Product</h6>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Sales of each product</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in product_names %}
+            {% for sales in s_product %}
+            <tr>
+                <td> {{ product }}</td>
+                <td> {{ sales }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <table id="example" class="table table-striped">
+        <h6>Sales per day</h6>
+        <thead>
+            <tr>
+                <th>Sales</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sales in s_product %}
+            {% for dates in dates_sales %}
+            <tr>
+                <td> {{ sales }}</td>
+                <td> {{ dates }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <table id="example" class="table table-striped">
+        <h6>Product per profit</h6>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Profit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in product_names  %}
+            {% for profit in p_profit %}
+            <tr>
+                <td> {{ product }}</td>
+                <td> {{ profit }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <table id="example" class="table table-striped">
+        <h6>Profit per day</h6>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Profit</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in product_names %}
+            {% for profit in p_profit %}
+            {% for dates in dates_profit %}
+            <tr>
+                <td> {{ product }}</td>
+                <td> {{ profit }}</td>
+                <td> {{ dates }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
